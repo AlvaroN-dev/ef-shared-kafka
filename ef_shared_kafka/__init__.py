@@ -1,0 +1,67 @@
+"""ef-shared-kafka: canonical event contracts + fail-open Kafka helpers."""
+
+from .consumer import DedupeStore, IdempotentConsumer
+from .contracts import (
+    ALL_TOPICS,
+    BODY_VARIABLE_KEYS,
+    FACE_VARIABLE_KEYS,
+    SCHEMA_VERSION,
+    TOPIC_DATA_MODELS,
+    TOPIC_EMOTION_READY,
+    TOPIC_RECORDING_READY,
+    TOPIC_SESSION_ENDED,
+    TOPIC_SESSION_STARTED,
+    TOPIC_VISION_READY,
+    TOPIC_VOICE_READY,
+    TOPIC_VOICE_TRANSCRIPTION_READY,
+    VOICE_VARIABLE_KEYS,
+    EmotionReadyData,
+    Envelope,
+    ParticipantRef,
+    RecordingReadyData,
+    SessionEndedData,
+    SessionStartedData,
+    VisionReadyData,
+    VoiceReadyData,
+    VoiceTranscriptionReadyData,
+    build_event,
+    parse_event,
+)
+from .producer import SafeProducer
+from .topics import offset_reset_for, partition_key, retention_ms_for
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "__version__",
+    "SCHEMA_VERSION",
+    "ALL_TOPICS",
+    "TOPIC_SESSION_STARTED",
+    "TOPIC_SESSION_ENDED",
+    "TOPIC_RECORDING_READY",
+    "TOPIC_VOICE_TRANSCRIPTION_READY",
+    "TOPIC_VOICE_READY",
+    "TOPIC_VISION_READY",
+    "TOPIC_EMOTION_READY",
+    "TOPIC_DATA_MODELS",
+    "VOICE_VARIABLE_KEYS",
+    "FACE_VARIABLE_KEYS",
+    "BODY_VARIABLE_KEYS",
+    "Envelope",
+    "ParticipantRef",
+    "SessionStartedData",
+    "SessionEndedData",
+    "RecordingReadyData",
+    "VoiceTranscriptionReadyData",
+    "VoiceReadyData",
+    "VisionReadyData",
+    "EmotionReadyData",
+    "build_event",
+    "parse_event",
+    "partition_key",
+    "offset_reset_for",
+    "retention_ms_for",
+    "SafeProducer",
+    "IdempotentConsumer",
+    "DedupeStore",
+]
