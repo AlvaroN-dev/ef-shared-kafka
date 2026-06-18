@@ -63,7 +63,6 @@ class IdempotentConsumer:
             client_id=self._client_id,
             enable_auto_commit=False,
             auto_offset_reset=auto_offset_reset,
-            allow_auto_create_topics=True,
         )
         await self._consumer.start()
         log.info("consumer %s subscribed to %s (reset=%s)", self._group_id, self._topics, auto_offset_reset)
